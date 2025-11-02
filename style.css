@@ -1,0 +1,196 @@
+/* ===============================
+   HealthCare Dashboard Styling
+   =============================== */
+
+/* --- GLOBAL STYLES --- */
+body {
+  font-family: 'Manrope', sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--unnamed-color-f6f6f6, #f6f6f6);
+  color: var(--unnamed-color-072635, #072635);
+}
+
+.container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* --- SIDEBAR --- */
+.sidebar {
+  width: 240px;
+  background-color: var(--unnamed-color-ffffff, #ffffff);
+  padding: 2rem 1rem;
+  border-right: 1px solid #e0e0e0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar h1 {
+  color: var(--unnamed-color-072635, #072635);
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar li {
+  font-size: 1rem;
+  margin: 1rem 0;
+  color: var(--unnamed-color-072635, #072635);
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.sidebar li:hover {
+  color: var(--unnamed-color-0bd984, #0bd984);
+}
+
+.sidebar li.active {
+  font-weight: bold;
+  color: var(--unnamed-color-0bd984, #0bd984);
+}
+
+/* --- MAIN CONTENT AREA --- */
+.content {
+  flex: 1;
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+}
+
+/* --- DIAGNOSIS HISTORY --- */
+.diagnosis-history {
+  background: var(--unnamed-color-ffffff, #ffffff);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.diagnosis-history h2 {
+  font-size: 1.3rem;
+  color: var(--unnamed-color-072635, #072635);
+  margin-bottom: 1rem;
+}
+
+canvas#bpChart {
+  width: 100%;
+  height: 300px;
+}
+
+/* --- VITALS SECTION --- */
+.vitals {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.vital-card {
+  flex: 1;
+  background-color: var(--unnamed-color-ffffff, #ffffff);
+  border-radius: 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  text-align: center;
+  padding: 1.2rem 1rem;
+  transition: transform 0.3s ease;
+}
+
+.vital-card:hover {
+  transform: translateY(-5px);
+}
+
+.vital-card img {
+  width: 50px;
+  height: 50px;
+  margin-bottom: 0.5rem;
+}
+
+.vital-card p {
+  color: var(--unnamed-color-072635, #072635);
+  font-size: 0.9rem;
+  margin-bottom: 0.3rem;
+}
+
+.vital-card h3 {
+  color: var(--unnamed-color-0bd984, #0bd984);
+  font-size: 1.4rem;
+}
+
+/* --- PROFILE SECTION --- */
+.profile {
+  background: var(--unnamed-color-ffffff, #ffffff);
+  border-radius: 16px;
+  padding: 2rem 1rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  text-align: center;
+  align-self: flex-start;
+}
+
+.profile .avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin-bottom: 1rem;
+  border: 3px solid var(--unnamed-color-0bd984, #0bd984);
+}
+
+.profile h2 {
+  color: var(--unnamed-color-072635, #072635);
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.profile p {
+  margin: 0.3rem 0;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.profile strong {
+  color: var(--unnamed-color-072635, #072635);
+}
+
+/* --- RESPONSIVE DESIGN --- */
+@media (max-width: 1024px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+
+  .vitals {
+    flex-direction: column;
+  }
+
+  .vital-card {
+    width: 100%;
+  }
+
+  .sidebar {
+    width: 200px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  .content {
+    padding: 1rem;
+  }
+
+  .profile {
+    margin-top: 1rem;
+  }
+}

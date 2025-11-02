@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HealthCare Dashboard - Jessica Taylor's patient data">
+  <title>HealthCare Dashboard</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="fed-api-skills-test.css">
+
+  <!-- Chart.js for graph -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h1>TechCare</h1>
+      <ul>
+        <li class="active">Patients</li>
+        <li>Overview</li>
+        <li>Schedule</li>
+        <li>Message</li>
+        <li>Transactions</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content">
+      <!-- Diagnosis Section -->
+      <section class="diagnosis-history">
+        <h2>Diagnosis History</h2>
+        <canvas id="bpChart" width="400" height="200"></canvas>
+      </section>
+
+      <!-- Vitals Section -->
+      <section class="vitals">
+        <div class="vital-card">
+          <img src="assets/HeartBPM.svg" alt="Respiratory Rate">
+          <p>Respiratory Rate</p>
+          <h3 id="respiratory">-- bpm</h3>
+        </div>
+
+        <div class="vital-card">
+          <img src="assets/Layer 4@2x.png" alt="Temperature">
+          <p>Temperature</p>
+          <h3 id="temperature">-- °F</h3>
+        </div>
+
+        <div class="vital-card">
+          <img src="assets/HeartBPM.svg" alt="Heart Rate">
+          <p>Heart Rate</p>
+          <h3 id="heart-rate">-- bpm</h3>
+        </div>
+      </section>
+
+      <!-- Patient Profile Section -->
+      <aside class="profile">
+        <img id="patient-image" src="assets/Layer 7@2x.png" alt="Jessica Taylor" class="avatar">
+        <h2 id="patient-name">Jessica Taylor</h2>
+        <p>Date of Birth: <span id="patient-dob">March 14, 1996</span></p>
+        <p>Gender: <span id="patient-gender">Female</span></p>
+        <p>Contact Info: <span id="patient-phone">(415) 555-1234</span></p>
+        <p>Emergency Contact: <span id="patient-emergency">(415) 555-5678</span></p>
+      </aside>
+    </main>
+  </div>
+
+  <!-- JS -->
+  <script src="app.js"></script>
+</body>
+</html>
